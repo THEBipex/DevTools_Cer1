@@ -3,6 +3,7 @@ package cl.usm.Devtools_Cer1.entities;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -32,7 +33,7 @@ public class Libro {
     @Size(min = 13, max = 13, message = "El ISBN debe ser de exactamente 13 caracteres")
     private String isbn;
 
-    @NotBlank(message = "El umero de paginas es obligatorio")
+    @NotNull(message = "El umero de paginas es obligatorio")
     @Min(value = 11, message = "El libro debe tener mas de 10 paginas")
     private int paginas;
 
