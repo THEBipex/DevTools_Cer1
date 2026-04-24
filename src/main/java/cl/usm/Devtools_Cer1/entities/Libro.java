@@ -35,7 +35,7 @@ public class Libro {
 
     @NotNull(message = "El umero de paginas es obligatorio")
     @Min(value = 11, message = "El libro debe tener mas de 10 paginas")
-    private int paginas;
+    private Integer paginas;
 
     @NotBlank(message = "La categoria es obligatoria")
     private String categoria;

@@ -6,11 +6,12 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController
+@Repository
 public class LibroController {
 
     @Autowired
@@ -31,7 +32,7 @@ public class LibroController {
     }
 
     // Endpoint de /libros/:autor [cite:34]
-    @GetMapping("libros/:{autor}")
+    @GetMapping("libros/{autor}")
     public ResponseEntity<List<Libro>> listarPorAutor(@PathVariable String autor) {
         List<Libro> libros = libroService.obtenerLibrobyAutor(autor);
         return new ResponseEntity<>(libros, HttpStatus.OK);
